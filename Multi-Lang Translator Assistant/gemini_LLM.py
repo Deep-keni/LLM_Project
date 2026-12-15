@@ -13,9 +13,9 @@ languages = {
 }
 
 def language_translator(user_ques, language):
-    api_key = os.getenv("GENAI_API_KEY")
+    api_key = os.getenv("GEMINI_API_KEY")
     if not api_key:
-        raise gr.Error("Set GENAI_API_KEY in your .env file to translate text.")
+        raise gr.Error("Set GEMINI_API_KEY in your .env file to translate text.")
 
     client = genai.Client(api_key=api_key)
     response = client.models.generate_content(
